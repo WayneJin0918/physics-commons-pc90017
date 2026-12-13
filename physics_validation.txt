@@ -1,0 +1,24 @@
+=== 1. Analytical Dugdale / Newman (1981) Eq. (7) Green's Function Check ===
+  a=0.5, d=0.57185559, lhs=5.300025476262, exact_rhs=5.300025476262, rel_err=7.206e-15
+  8-element PZ partition sum rel_err = 0.000e+00
+  PASS
+
+=== 2. Steady-State CA S_op / S_max vs Newman (1984) ===
+  alpha  S/sig0     R |      LCP      N84   |diff|
+    1.0    0.15   0.0 |   0.4971   0.5202   0.0232
+    1.0    0.15   0.1 |   0.5116   0.5288   0.0173
+    1.0    0.30   0.0 |   0.4725   0.4767   0.0042
+    1.0    0.30  -1.0 |   0.3562   0.3735   0.0172
+    2.0    0.15   0.0 |   0.3092   0.3438   0.0346
+    2.0    0.15   0.1 |   0.3379   0.3565   0.0186
+    2.0    0.30   0.0 |   0.3048   0.3402   0.0354
+    2.0    0.30  -1.0 |   0.2153   0.2583   0.0430
+  Max |LCP - Newman(1984)| = 0.0430
+  PASS
+
+=== 3. Newman (1997) Eq. (2) & Dugdale Through-Thickness Constraint Check ===
+  Al 2024-T3 (B=0.09 in): (dK_eff)_T = 9.300 ksi*sqrt(in) = 10.22 MPa*sqrt(m)
+  Plane-stress completion (2*rho_Dug=B): (dK_eff)_PS = 20.988 ksi*sqrt(in), 2*rho_Dug/B = 1.000000000000
+  PASS
+
+ALL PHYSICS VALIDATION TESTS PASSED.

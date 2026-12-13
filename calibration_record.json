@@ -1,0 +1,114 @@
+{
+  "schema_version": "fcg-olul-calibration-record-v1",
+  "benchmark_id": "FCG-OLUL-3",
+  "problem_id": "PC-90017",
+  "solver_file": "strip_yield_picc.py",
+  "va_spectrum_refitting": false,
+  "alloy_temperature_branching": false,
+  "runtime_calibrated_parameters": [
+    {
+      "symbol": "C",
+      "description": "Effective fatigue crack-growth prefactor in da/dN = C * max(dK_eff - dK_th_eff, 0)^m / (1 - K_max / K_c)",
+      "units": "in / (cycle * (ksi * sqrt(in))^m)",
+      "calibration_source": "Exact algebraic scaling to the mean constant-amplitude (CA) fatigue life in ca_records for the given series, using steady-state CA strip-yield opening stress S_op_CA(a) integrated over [a0_mean, a_f] via 240-point midpoint quadrature.",
+      "uses_va_data": false
+    }
+  ],
+  "fixed_continuum_mechanics_constants": [
+    {
+      "symbol": "sigma_0",
+      "formula": "0.5 * (YS + UTS)",
+      "value": 0.5,
+      "units": "dimensionless weight",
+      "primary_citation": "Newman, J. C., Jr. (1981), 'A Crack-Closure Model for Predicting Fatigue Crack Growth under Aircraft Spectrum Loading', ASTM STP 748, pp. 53-84 (DOI: 10.1520/STP28334S); Newman (1997), NTRS 20040110410, p. 2.",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "F_mt(a, W)",
+      "formula": "sqrt(sec(pi * a / W))",
+      "value": "exact geometric correction",
+      "units": "dimensionless",
+      "primary_citation": "Feddersen, C. E. (1966), discussion in Brown & Srawley, ASTM STP 410, pp. 77-79 (DOI: 10.1520/stp44663s); ASTM E647 M(T) specimen.",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "d(a, S, alpha)",
+      "formula": "(W / pi) * arcsin(sin(pi * a / W) / cos(pi * S / (2 * alpha * sigma_0)))",
+      "value": "exact finite-width Dugdale plastic-zone extent",
+      "units": "in",
+      "primary_citation": "Dugdale, D. S. (1960), J. Mech. Phys. Solids 8(2):100-104 (DOI: 10.1016/0022-5096(60)90013-2); Newman (1981), ASTM STP 748, Eq. (2) (DOI: 10.1520/STP28334S).",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "alpha_max",
+      "formula": "2.0",
+      "value": 2.0,
+      "units": "dimensionless",
+      "description": "High-constraint (thin-sheet plane-strain) tensile flow-stress elevation factor for dK_eff <= (dK_eff)_T.",
+      "primary_citation": "Newman, J. C., Jr. (1997), 'Prediction of Crack Growth under Variable-Amplitude Loading in Thin-Sheet 2024-T3 Aluminum Alloys', NASA Langley / Univ. of Sheffield (NTRS 20040110410), p. 3 & Fig. 1 (constant-amplitude R-ratio correlation on thin sheet).",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "alpha_min",
+      "formula": "1.0",
+      "value": 1.0,
+      "units": "dimensionless",
+      "description": "Unconstrained plane-stress tensile flow-stress factor (original Dugdale strip-yield limit).",
+      "primary_citation": "Dugdale, D. S. (1960), J. Mech. Phys. Solids 8(2):100-104 (DOI: 10.1016/0022-5096(60)90013-2); Newman (1997), NTRS 20040110410, pp. 2-3 & Fig. 1.",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "(dK_eff)_T",
+      "formula": "0.5 * sigma_0 * sqrt(B)",
+      "value": 0.5,
+      "units": "dimensionless prefactor on sigma_0 * sqrt(B)",
+      "description": "Onset of thickness-driven flat-to-slant constraint-loss transition.",
+      "primary_citation": "Newman, J. C., Jr. (1992b); Newman (1997), NTRS 20040110410, Eq. (2), p. 2; Schijve (1967), ASTM STP 415 (DOI: 10.1520/stp47238s).",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "(dK_eff)_PS",
+      "formula": "sqrt(4 / pi) * sigma_0 * sqrt(B)",
+      "value": 1.1283791670955126,
+      "units": "dimensionless prefactor on sigma_0 * sqrt(B)",
+      "description": "Completion of through-thickness yielding to plane stress (alpha = 1.0), derived analytically from 2 * rho_Dug = B with rho_Dug = (pi / 8) * (K / sigma_0)^2.",
+      "primary_citation": "Dugdale, D. S. (1960), J. Mech. Phys. Solids 8(2):100-104 (DOI: 10.1016/0022-5096(60)90013-2); Newman, Bigelow & Shivakumar (1993), Eng. Fract. Mech. 46(1):1-13 (DOI: 10.1016/0013-7944(93)90299-8); Newman (1997), NTRS 20040110410, p. 3 (log-linear interpolation of alpha).",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "alpha_comp",
+      "formula": "-1.0",
+      "value": -1.0,
+      "units": "dimensionless (compressive yield = -sigma_0)",
+      "description": "Unconstrained compressive yielding at -sigma_0 for wake and plastic-zone bar elements during unloading and compressive underloads.",
+      "primary_citation": "Newman, J. C., Jr. (1981), ASTM STP 748 (DOI: 10.1520/STP28334S); Newman (1984), Int. J. Fract. 24:R131-R135 (DOI: 10.1007/BF00020751).",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "da_dN_law",
+      "formula": "C * max(dK_eff - dK_th_eff, 0)^m / (1 - K_max / K_c)",
+      "value": "Hartman-Schijve / Forman / Elber form; dK_th_eff = U_CA(a0_mean) * dK_th",
+      "units": "in / cycle",
+      "description": "Effective crack-growth rate combining Elber (1971) crack-closure effective SIF range, Hartman & Schijve (1970) near-threshold effective range, and Forman, Kearney & Engle (1967) / Hudson (1969) unstable-fracture acceleration.",
+      "primary_citation": "Forman, Kearney & Engle (1967), J. Basic Eng. 89(3):459-463 (DOI: 10.1115/1.3609637); Hudson (1969), NASA TN D-5390 (NTRS 19690025326); Hartman & Schijve (1970), Eng. Fract. Mech. 1(4):615-631 (DOI: 10.1016/0013-7944(70)90003-2); Elber (1971), ASTM STP 486 (DOI: 10.1520/STP26680S).",
+      "uses_va_data": false
+    },
+    {
+      "symbol": "static_fracture_criterion",
+      "formula": "a >= 0.48 * W  OR  S_peak / (1 - 2a/W) >= sigma_0  OR  K(S_peak, a + 0.5 * rho_Dug(a, S_peak, 1.0)) >= K_c",
+      "value": "Dugdale-Irwin effective-crack toughness & net-section collapse",
+      "units": "boolean failure condition",
+      "primary_citation": "Dugdale (1960), DOI: 10.1016/0022-5096(60)90013-2; Irwin plastic-zone effective crack length a_eff = a + rho/2; ASTM E561.",
+      "uses_va_data": false
+    }
+  ],
+  "numerical_discretization_parameters": {
+    "pz_element_fractions": [0.0, 0.02, 0.06, 0.13, 0.24, 0.39, 0.57, 0.78, 1.0],
+    "max_active_wake_elements": 13,
+    "initial_crack_face_contact_elements": 3,
+    "ca_sop_table_knots": 8,
+    "ca_quadrature_points": 240,
+    "cycle_jump_da_cap_fraction_of_rho": 0.08,
+    "note": "Purely numerical mesh/integration tolerances for the Newman (1981) strip-yield LCP and cycle-jump integrator; validated in verify_physics.py against exact Dugdale half-CTOD (7.2e-15 relative error) and Newman (1984) steady-state CA S_op/S_max (0.004-0.043 agreement across R in {-1, 0, +0.1}, S_max/sigma_0 in {0.15, 0.30}, and alpha in {1, 2})."
+  }
+}

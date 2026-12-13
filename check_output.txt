@@ -1,0 +1,11 @@
+=== FCG-OLUL-3 VERIFIER REPORT (strip_yield_picc.py) ===
+  Mode         : retrospective_public_nasa_tables
+  Data SHA-256 : b3bc30109824fb8aa3179df14a93d78a5e17fcf45c4cc3a29ddb609a02ba0443
+  Solver SHA   : b73defa0e6bba2a339d981afbeab2abba0f3bfde8134b3ae3246fcd53cd6ce7d
+  Elapsed      : 101.70 s
+  ALL VA (n=61) : RMSE=0.2405 | bias=-0.0609 | F2=86.9% | F3=95.1%
+  OL     (n=36) : RMSE=0.2185 | bias=-0.0347 | F2=91.7%
+  OL+UL  (n=25) : RMSE=0.2691 | bias=-0.0986 | F2=80.0%
+  Per-series   : Al2024T3_RT=0.1900, Ti62222STA_350F=0.3790, Ti62222STA_RT=0.2275
+  Gates        : {'ca_limit_pass': True, 'static_fracture_pass': True, 'ul_monotonicity_pass': True, 'property_smoothness_pass': True} (all=True)
+  Milestones   : A=True | B=False | C=False
